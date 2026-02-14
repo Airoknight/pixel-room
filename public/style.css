@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #222;
+    font-family: 'Press Start 2P', cursive;
+    color: white;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+canvas {
+    image-rendering: pixelated; /* Essential for pixel art look */
+    background-color: #333;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass through to canvas when game is active */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#menu-screen {
+    pointer-events: auto;
+    background-color: #4a3b2a; /* Brown wood color */
+    border: 4px solid #2e2218;
+    padding: 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 0 0 4px #8b6f4e, 0 10px 20px rgba(0,0,0,0.5);
+    max-width: 400px;
+}
+
+.pixel-frame {
+    /* To be enhanced with border-image later */
+}
+
+h1 {
+    color: #e6c697;
+    margin-bottom: 20px;
+    font-size: 24px;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.pixel-btn {
+    background: #ff5e5e;
+    border: none;
+    padding: 15px 30px;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #b32d2d;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.pixel-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #b32d2d;
+}
+
+#join-btn {
+    background: #5e9eff;
+    box-shadow: 0 4px 0 #2d5eb3;
+}
+#join-btn:active {
+    box-shadow: 0 0 0 #2d5eb3;
+    transform: translateY(4px);
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    font-family: inherit;
+    padding: 10px;
+    border: 2px solid #555;
+    background: #111;
+    color: white;
+    width: 120px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#game-ui {
+    pointer-events: auto;
+    position: absolute;
+    bottom: 20px;
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+#room-info {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 14px;
+    background: rgba(0,0,0,0.5);
+    padding: 10px;
+    border-radius: 4px;
+}
+
+#chat-bar {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+#chat-input {
+    flex-grow: 1;
+}
+
+#mic-btn {
+    background: #555;
+    border: none;
+    padding: 10px;
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+}

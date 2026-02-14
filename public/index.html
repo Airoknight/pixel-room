@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Club</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- Main Menu -->
+        <div id="ui-layer">
+            <div id="menu-screen" class="pixel-frame">
+                <h1>BUILD CLUB</h1>
+                <button id="create-btn" class="pixel-btn">CREATE ROOM</button>
+                <div class="input-group">
+                    <input type="text" id="join-code" placeholder="ROOM CODE" maxlength="6">
+                    <button id="join-btn" class="pixel-btn">JOIN ROOM</button>
+                </div>
+            </div>
+
+            <!-- In-Game UI -->
+            <div id="game-ui" class="hidden">
+                <div id="room-info">ROOM: <span id="display-room-code"></span></div>
+                <div id="chat-bar">
+                    <input type="text" id="chat-input" placeholder="Type a message...">
+                    <button id="mic-btn">MIC OFF</button>
+                </div>
+            </div>
+        </div>
+
+        <canvas id="game-canvas"></canvas>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://unpkg.com/simple-peer@9.11.1/simplepeer.min.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
